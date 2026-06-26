@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potencia Consultoría Estratégica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #011B5B;
+      --royal:  #0047A5;
+      --cyan:   #0097D7;
+      --mint:   #28C2B3;
+      --green:  #3FA33E;
+      --white:  #F7F9FC;
+      --light:  #F5F7FA;
+      --text:   #1C2D42;
+      --muted:  #6B7A99;
+      --border: #D6DFEE;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(1, 27, 91, 0.97);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+      color: var(--white); letter-spacing: 0.04em; text-decoration: none;
+    }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(247,249,252,0.7);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta {
+      background: var(--cyan); color: var(--navy) !important;
+      padding: 0.45rem 1.1rem; border-radius: 4px;
+      font-weight: 700 !important; transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--mint) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; background: var(--navy);
+      display: flex; align-items: center;
+      padding: 120px 5vw 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 40%, rgba(0,151,215,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(40,194,179,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-rule {
+      position: absolute; right: 8vw; top: 15%; bottom: 15%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(0,151,215,0.4), rgba(40,194,179,0.4), transparent);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 0;
+    }
+    .hero-rule-label {
+      writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+      font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(0,151,215,0.55); white-space: nowrap; margin-left: -2.5rem;
+    }
+    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--cyan); }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800;
+      line-height: 1.1; color: var(--white); margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--cyan); }
+    .hero-subtitle {
+      font-size: 1.05rem; color: rgba(247,249,252,0.72);
+      max-width: 540px; margin-bottom: 1rem; font-weight: 300;
+    }
+    .hero-nichos {
+      display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .hero-nicho-tag {
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid rgba(0,151,215,0.4); color: rgba(247,249,252,0.7);
+      padding: 0.3rem 0.8rem; border-radius: 20px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--cyan); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.06em; padding: 0.85rem 2rem; border: none; border-radius: 4px;
+      cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--mint); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: rgba(247,249,252,0.8);
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.06em; padding: 0.85rem 1.8rem;
+      border: 1px solid rgba(247,249,252,0.25); border-radius: 4px;
+      cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* ─── SECTION SHELL ─── */
+    section { padding: 100px 5vw; }
+    .section-label {
+      font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800;
+      color: var(--navy); line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 600px; font-weight: 300; }
+    .divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      border-radius: 2px; margin: 1.5rem 0 2.5rem;
+    }
+
+    /* ─── PROBLEMA ─── */
+    .problema { background: var(--light); }
+    .problema-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .problema-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.75rem; position: relative; overflow: hidden;
+    }
+    .problema-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--royal), var(--cyan));
+    }
+    .problema-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .problema-card h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 0.5rem;
+    }
+    .problema-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── ISABEL ─── */
+    .isabel { background: var(--navy); color: var(--white); }
+    .isabel .section-title { color: var(--white); }
+    .isabel .section-lead { color: rgba(247,249,252,0.65); }
+    .isabel .divider { background: linear-gradient(90deg, var(--cyan), var(--mint)); }
+    .isabel-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem;
+    }
+    .isabel-trayectoria { }
+    .isabel-bio {
+      font-size: 1rem; color: rgba(247,249,252,0.82); line-height: 1.75;
+      margin-bottom: 2rem; font-weight: 300;
+    }
+    .isabel-bio strong { color: var(--cyan); font-weight: 600; }
+    .isabel-combinacion {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(0,151,215,0.3);
+      border-radius: 10px; padding: 1.75rem; margin-bottom: 2rem;
+    }
+    .isabel-combinacion-label {
+      font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.75rem;
+    }
+    .isabel-combinacion p { font-size: 0.9rem; color: rgba(247,249,252,0.8); line-height: 1.7; }
+    .isabel-diferenciales { }
+    .diferencial-item {
+      display: flex; gap: 1.25rem; margin-bottom: 2rem; align-items: flex-start;
+    }
+    .diferencial-num {
+      font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 800;
+      color: var(--cyan); line-height: 1; flex-shrink: 0; min-width: 2rem;
+    }
+    .diferencial-content h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .diferencial-content p { font-size: 0.88rem; color: rgba(247,249,252,0.65); line-height: 1.65; }
+
+    /* ─── MÉTODO ─── */
+    .metodo { background: var(--white); }
+    .nucleo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px; margin-top: 3rem;
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .nucleo-fase {
+      background: var(--light); padding: 2rem 1.5rem;
+      transition: background 0.2s; position: relative;
+    }
+    .nucleo-fase:hover { background: rgba(0,151,215,0.06); }
+    .nucleo-letra {
+      font-family: 'Montserrat', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .nucleo-nombre {
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--royal); margin-bottom: 0.75rem;
+    }
+    .nucleo-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    .ats-strip {
+      margin-top: 4rem; background: var(--navy);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; border-radius: 8px; overflow: hidden;
+    }
+    .ats-item { background: rgba(255,255,255,0.04); padding: 2rem 1.75rem; border-top: 2px solid transparent; }
+    .ats-item:nth-child(1) { border-color: var(--cyan); }
+    .ats-item:nth-child(2) { border-color: var(--mint); }
+    .ats-item:nth-child(3) { border-color: var(--green); }
+    .ats-inicial {
+      font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 800;
+      color: var(--white); margin-bottom: 0.25rem;
+    }
+    .ats-nombre {
+      font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.75rem;
+    }
+    .ats-item:nth-child(2) .ats-nombre { color: var(--mint); }
+    .ats-item:nth-child(3) .ats-nombre { color: var(--green); }
+    .ats-texto { font-size: 0.85rem; color: rgba(247,249,252,0.6); line-height: 1.65; }    /* ─── SERVICIOS ─── */
+    .servicios { background: var(--light); }
+    .servicios-context { position: sticky; top: 90px; }
+    .context-box {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2rem; margin-bottom: 1.5rem;
+    }
+    .context-box h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 1rem;
+    }
+    .context-box p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .ruta-item { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+    .ruta-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);
+      margin-top: 6px; flex-shrink: 0;
+    }
+    .ruta-item strong {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 0.82rem;
+      font-weight: 700; color: var(--navy); margin-bottom: 0.2rem;
+    }
+    .ruta-item p { font-size: 0.84rem; color: var(--muted); }
+
+    .nicho-tabs { display: flex; gap: 0.75rem; margin-bottom: 3rem; }
+    .servicios-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .servicio-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+    .servicio-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .servicio-card:hover { box-shadow: 0 8px 32px rgba(1,27,91,0.1); transform: translateY(-2px); }
+    .servicio-header {
+      padding: 1.5rem 1.75rem; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1rem;
+    }
+    .sh-navy { background: var(--navy); }
+    .sh-royal { background: var(--royal); }
+    .sh-dark { background: #0D3060; }
+    .servicio-badge {
+      font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan);
+      background: rgba(0,151,215,0.15); border: 1px solid rgba(0,151,215,0.3);
+      padding: 0.25rem 0.75rem; border-radius: 20px; white-space: nowrap;
+    }
+    .servicio-titulo {
+      font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 700;
+      color: var(--white); line-height: 1.3;
+    }
+    .servicio-subtitulo { font-size: 0.78rem; color: rgba(247,249,252,0.55); margin-top: 0.3rem; }
+    .servicio-body { padding: 1.5rem 1.75rem; }
+    .servicio-transformacion {
+      font-size: 0.92rem; color: var(--navy); font-weight: 600;
+      line-height: 1.5; margin-bottom: 0.75rem;
+      border-left: 3px solid var(--cyan); padding-left: 0.9rem;
+    }
+    .servicio-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
+    .servicio-entrega-label {
+      font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+    }
+    .servicio-entregas { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .servicio-entregas li {
+      font-size: 0.84rem; color: var(--text);
+      display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    .servicio-entregas li::before { content: '→'; color: var(--cyan); font-weight: 600; flex-shrink: 0; }
+    .servicio-duracion {
+      display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem;
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--royal);
+      background: rgba(0,71,165,0.08); padding: 0.3rem 0.7rem; border-radius: 4px;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #0E2155 100%);
+      padding: 100px 5vw; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(40,194,179,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section .section-label { justify-content: center; display: flex; }
+    .cta-section .section-title { color: var(--white); text-align: center; }
+    .cta-section .section-lead { color: rgba(247,249,252,0.65); text-align: center; margin: 0 auto 2.5rem; }
+    .cta-email-block {
+      display: inline-flex; align-items: center;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(0,151,215,0.35);
+      border-radius: 8px; padding: 1.25rem 2rem; gap: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .cta-email-label {
+      font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan);
+    }
+    .cta-email-address {
+      font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 600;
+      color: var(--white); text-decoration: none; transition: color 0.2s;
+    }
+    .cta-email-address:hover { color: var(--cyan); }
+    .cta-note { font-size: 0.82rem; color: rgba(247,249,252,0.45); }
+    .cta-btn-wrap { margin-top: 2rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080F22; padding: 2.5rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand {
+      font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 700;
+      color: rgba(247,249,252,0.5); letter-spacing: 0.04em;
+    }
+    .footer-brand span { color: var(--cyan); }
+    .footer-meta { font-size: 0.75rem; color: rgba(247,249,252,0.3); }
+    .footer-trademark { font-size: 0.72rem; color: rgba(247,249,252,0.25); text-align: right; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .servicios-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .servicios-context { position: static; }
+      .isabel-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .ats-strip { grid-template-columns: 1fr; }
+      .hero-rule { display: none; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 70px 5vw; }
+      .nucleo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#inicio">Isabel Pinzón<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#problema">El problema</a></li>
+      <li><a href="#isabel">Quién soy</a></li>
+      <li><a href="#metodo">El método</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto" class="nav-cta">Agenda tu primera asesoría</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-rule">
+      <span class="hero-rule-label">Aprender · Transformar · Sostener</span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Sostenibilidad ambiental operativa · Mérida, Yucatán</p>
+      <h1 class="hero-title">
+        Tu restaurante, bar o cafetería puede operar con criterio operativo y ambiental.
+      </h1>
+      <p class="hero-subtitle">
+        Ayudo a restaurantes, cafeterías, bares y hoteles a reducir desperdicios, ahorrar costos y mejorar su capacidad operativa mediante la implementación de prácticas operativas sostenibles alineadas a la normatividad.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Agenda tu primera asesoría</a>
+        <a href="#metodo" class="btn-ghost">Conocer el método</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="problema reveal" id="problema">
+    <p class="section-label">El problema</p>
+    <h2 class="section-title">¿Te suena alguno de estos escenarios?</h2>
+    <div class="divider"></div>
+    <p class="section-lead">La mayoría de las organizaciones no tienen un problema de intención — tienen un problema de criterio distribuido en el equipo.</p>
+    <div class="problema-grid">
+      <div class="problema-card">
+        <div class="problema-card-icon">🗑️</div>
+        <h3>Recursos que nadie mide</h3>
+        <p>Se genera desperdicio de alimentos, residuos mezclados y consumo de agua y energía sin registro ni referencia para mejorar.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-card-icon">🔄</div>
+        <h3>Mejoras que no permanecen</h3>
+        <p>Se implementan cambios que duran semanas. Cuando cambia el personal o baja la supervisión, todo regresa al punto de partida.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-card-icon">👤</div>
+        <h3>Criterio concentrado en una persona</h3>
+        <p>El equipo sigue instrucciones pero no comprende el por qué. Sin criterio distribuido, cada situación nueva requiere una nueva instrucción.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-card-icon">📋</div>
+        <h3>Prácticas sin evidencia ni visibilidad</h3>
+        <p>Hacen cosas, pero no saben exactamente qué ni cómo lo están haciendo. Y si no está documentado, no existe — ni para el equipo, ni para el mercado, ni ante una inspección.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-card-icon">💸</div>
+        <h3>Costos que suben sin explicación</h3>
+        <p>El recibo de luz, el desperdicio de insumos, el agua — hay pérdidas que se sienten pero no se pueden ubicar ni medir con precisión.</p>
+      </div>
+      <div class="problema-card">
+        <div class="problema-card-icon">📈</div>
+        <h3>Presión regulatoria creciente</h3>
+        <p>Las exigencias ambientales municipales y estatales aumentan. Anticiparse cuesta menos que reaccionar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISABEL — QUIÉN SOY -->
+  <section class="isabel reveal" id="isabel">
+    <p class="section-label">Quién soy</p>
+    <h2 class="section-title">La combinación que<br>hace posible el cambio.</h2>
+    <div class="divider"></div>
+    <div class="isabel-grid">
+
+      <div class="isabel-trayectoria">
+        <p class="isabel-bio">
+          Soy <strong>Isabel Pinzón Aguilera</strong>, consultora especializada en sostenibilidad y fortalecimiento de capacidades operativas. Cuento con <strong>más de 15 años de experiencia</strong> en el ámbito ambiental — diseñando, implementando y liderando programas para el gobierno municipal de Mérida, empresas, instituciones educativas y organizaciones de la sociedad civil.
+        </p>
+        <p class="isabel-bio">
+          Soy <strong>Licenciada en Administración de Recursos Naturales</strong> con especialidad en Gestión Ambiental y <strong>Maestra en Educación Basada en Competencias</strong>.
+        </p>
+        <div class="isabel-combinacion">
+          <div class="isabel-combinacion-label">La combinación única</div>
+          <p>Mi experiencia combina el criterio técnico para diagnosticar procesos e identificar desperdicios operativos, con herramientas de formación para desarrollar capacidades dentro de los equipos — y con el conocimiento de haber operado dentro de un restaurante. Sé lo que se siente cuando el encargado no está, cuando entra personal nuevo en pleno turno y cuando nadie tiene claro cómo debe ejecutar las prácticas. Por eso las intervenciones que diseño parten de la realidad operativa del equipo, no de lo que debería ser según un manual.</p>
+        </div>
+      </div>
+
+      <div class="isabel-diferenciales">
+        <p style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--cyan); margin-bottom:1.5rem;">Más allá de un diagnóstico</p>
+        <div class="diferencial-item">
+          <div class="diferencial-num">1</div>
+          <div class="diferencial-content">
+            <h3>Criterios — no solo planes</h3>
+            <p>No solo diseño e implemento planes de acción. Dejo un equipo con capacidades y criterios para ejecutarlos y sostenerlos, reduciendo la necesidad de supervisión constante.</p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <div class="diferencial-num">2</div>
+          <div class="diferencial-content">
+            <h3>Todos los niveles involucrados</h3>
+            <p>Involucro tanto a los equipos de trabajo como a la alta dirección durante todo el proceso, generando claridad sobre los objetivos, avances y decisiones que permiten consolidar los cambios.</p>
+          </div>
+        </div>
+        <div class="diferencial-item">
+          <div class="diferencial-num">3</div>
+          <div class="diferencial-content">
+            <h3>Sistemas que aportan valor</h3>
+            <p>Desarrollo sistemas donde los procesos aporten valor real — no solo un documento técnico para archivar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="metodo reveal" id="metodo">
+    <p class="section-label">Método NÚCLEO ATS™</p>
+    <h2 class="section-title">Una metodología diseñada<br>para operar — no solo cumplir.</h2>
+    <div class="divider"></div>
+    <p class="section-lead">
+      El Método NÚCLEO ATS™ es una metodología de intervención operativa de autoría propia. Su foco: identificar oportunidades reales, fortalecer criterios en el equipo y verificar que las mejoras se sostienen en condiciones reales de operación.
+    </p>
+
+    <div class="nucleo-grid">
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">N</div>
+        <div class="nucleo-nombre">Necesidades identificadas</div>
+        <p class="nucleo-desc">Evaluar la realidad operativa antes de intervenir. Sin diagnóstico real, no hay intervención válida.</p>
+      </div>
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">Ú</div>
+        <div class="nucleo-nombre">Umbrales de intervención</div>
+        <p class="nucleo-desc">Clasificar y priorizar según impacto, urgencia y capacidad de la organización. No todo se atiende al mismo tiempo.</p>
+      </div>
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">C</div>
+        <div class="nucleo-nombre">Construir y validar</div>
+        <p class="nucleo-desc">Diseñar las mejoras con el equipo — no para el equipo. Lo que se construye junto se sostiene mejor.</p>
+      </div>
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">L</div>
+        <div class="nucleo-nombre">Liderazgo y capacidades</div>
+        <p class="nucleo-desc">Capacitar con criterio — no con procedimientos vacíos. El equipo aprende a identificar y resolver, no solo a ejecutar.</p>
+      </div>
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">E</div>
+        <div class="nucleo-nombre">Ejecutar y mejorar</div>
+        <p class="nucleo-desc">Implementar en condiciones reales de operación, ajustando sobre la marcha con evidencia.</p>
+      </div>
+      <div class="nucleo-fase">
+        <div class="nucleo-letra">O</div>
+        <div class="nucleo-nombre">Operar con criterio</div>
+        <p class="nucleo-desc">Transferir y cerrar. El método no concluye hasta verificar que los criterios desarrollados se sostienen sin acompañamiento constante.</p>
+      </div>
+    </div>
+
+    <div class="ats-strip">
+      <div class="ats-item">
+        <div class="ats-inicial">A</div>
+        <div class="ats-nombre">Aprender</div>
+        <p class="ats-texto">Entender la realidad operativa antes de intervenir. El aprendizaje es transversal — ocurre en cada fase como condición para actuar con criterio.</p>
+      </div>
+      <div class="ats-item">
+        <div class="ats-inicial">T</div>
+        <div class="ats-nombre">Transformar</div>
+        <p class="ats-texto">Implementar mejoras con criterios desarrollados dentro del equipo. La transformación no se impone desde afuera — se construye con las personas que operan.</p>
+      </div>
+      <div class="ats-item">
+        <div class="ats-inicial">S</div>
+        <div class="ats-nombre">Sostener</div>
+        <p class="ats-texto">Verificar que las mejoras permanecen cuando el acompañamiento disminuye. El método no cierra hasta que los criterios se sostienen en la operación diaria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="servicios reveal" id="servicios">
+    <p class="section-label">Portafolio de servicios</p>
+    <h2 class="section-title">Tres niveles de intervención.<br>Un solo método.</h2>
+    <div class="divider"></div>
+
+      <div class="servicios-grid">
+        <div class="servicio-cards">
+
+          <div class="servicio-card">
+            <div class="servicio-header sh-navy">
+              <div>
+                <div class="servicio-titulo">Diagnóstico Estratégico de Sostenibilidad Operativa</div>
+                
+              </div>
+            </div>
+            <div class="servicio-body">
+              <p class="servicio-transformacion">Tendrás claridad sobre las brechas que hay que intervenir, identificando dónde se están perdiendo recursos, qué riesgos operativos existen y cuáles son las oportunidades de mejora con mayor potencial de impacto.</p>
+              <div class="servicio-entrega-label">Lo que recibes</div>
+              <ul class="servicio-entregas">
+                <li>Evaluación presencial y documental de desperdicios, impactos ambientales, riesgo normativo, capacidades internas y prácticas operativas sostenibles</li>
+                <li>Identificación de brechas e informe de hallazgos</li>
+                <li>Sesión de 60 minutos para presentar los resultados</li>
+              </ul>
+              <div class="servicio-entrega-label" style="margin-top:1rem;">Lo que no incluye</div>
+              <ul class="servicio-entregas" style="color:var(--muted);">
+                <li>Implementación, capacitación o acompañamiento</li>
+                <li>Gestión de licencias o trámites legales especializados</li>
+                <li>Manifiesto de impacto ambiental</li>
+              </ul>
+              <span class="servicio-duracion">⏱ 10 días hábiles</span>
+            </div>
+          </div>
+
+          <div class="servicio-card">
+            <div class="servicio-header sh-royal">
+              <div>
+                <div class="servicio-titulo">Implementación de Prácticas Operativas Sostenibles</div>
+                
+              </div>
+            </div>
+            <div class="servicio-body">
+              <p class="servicio-transformacion">Desarrollaré capacidades operativas en tu equipo para reducir desperdicios, optimizar recursos y fortalecer la gestión sostenible mediante prácticas integradas a la operación diaria. Contarás con responsables definidos, indicadores activos y criterios compartidos para sostener las mejoras con mayor consistencia.</p>
+              <div class="servicio-entrega-label">Lo que recibes</div>
+              <ul class="servicio-entregas">
+                <li>Análisis para la toma de decisiones del informe de hallazgos</li>
+                <li>Diseño del plan de implementación de prácticas operativas sostenibles</li>
+                <li>Implementación por fases y acompañamiento híbrido</li>
+                <li>Desarrollo de criterios a través de capacitación a los colaboradores</li>
+                <li>Plan de seguimiento de 90 días</li>
+              </ul>
+              <div class="servicio-entrega-label" style="margin-top:1rem;">Lo que no incluye</div>
+              <ul class="servicio-entregas" style="color:var(--muted);">
+                <li>Ejecución operativa permanente o supervisión diaria continua</li>
+                <li>Gestión de trámites legales o implementación de infraestructura</li>
+              </ul>
+              <span class="servicio-duracion">⏱ 5 meses</span>
+            </div>
+          </div>
+
+          <div class="servicio-card">
+            <div class="servicio-header sh-dark">
+              <div>
+                <div class="servicio-titulo">Fortalecimiento de la Capacidad Operativa</div>
+                
+              </div>
+            </div>
+            <div class="servicio-body">
+              <p class="servicio-transformacion">Te acompañaré a fortalecer las capacidades y prácticas operativas sostenibles que requieran una intervención más profunda después de la implementación. Tu equipo consolida criterios compartidos para ejecutar y sostener las mejoras con mayor consistencia dentro de la operación diaria.</p>
+              <div class="servicio-entrega-label">Lo que recibes</div>
+              <ul class="servicio-entregas">
+                <li>Evaluación de brechas posteriores a la implementación</li>
+                <li>Revisión de ejecución e indicadores</li>
+                <li>Ajustes estratégicos y fortalecimiento de capacidades</li>
+                <li>Reporte comparativo que documenta el recorrido completo desde el inicio de la implementación</li>
+              </ul>
+              <div class="servicio-entrega-label" style="margin-top:1rem;">Lo que no incluye</div>
+              <ul class="servicio-entregas" style="color:var(--muted);">
+                <li>Rediseño completo de planes o procesos</li>
+                <li>Acompañamiento operativo permanente o supervisión ilimitada</li>
+              </ul>
+              <span class="servicio-duracion">⏱ 2 meses</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="servicios-context">
+          <div class="context-box">
+            <h3>¿Cómo decides qué servicio necesitas?</h3>
+            <p>En la primera asesoría hacemos el Diagnóstico Inicial sin costo — una conversación guiada de 25 minutos que te da claridad sobre dónde está tu operación.</p>
+          </div>
+          <div class="context-box">
+            <h3>Ruta habitual de trabajo</h3>
+            <div class="ruta-item">
+              <div class="ruta-dot"></div>
+              <div><strong>Primera asesoría — sin costo</strong><p>Diagnóstico Inicial de 7 rubros que nos permite detectar fortalezas y áreas de mejora en tu operación.</p></div>
+            </div>
+            <div class="ruta-item">
+              <div class="ruta-dot"></div>
+              <div><strong>Diagnóstico — DESO</strong><p>Evaluación técnica de 10 días hábiles. Base técnica para decidir dónde y cómo intervenir.</p></div>
+            </div>
+            <div class="ruta-item">
+              <div class="ruta-dot"></div>
+              <div><strong>Implementación — IPOS</strong><p>Implementación de 5 meses. El equipo desarrolla criterios operativos para sostener las prácticas.</p></div>
+            </div>
+            <div class="ruta-item">
+              <div class="ruta-dot"></div>
+              <div><strong>Fortalecimiento — FCO</strong><p>Si la verificación de continuidad detecta brechas, se consolida en 2 meses adicionales.</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+  </section>
+
+  <!-- DETALLE SERVICIOS -->
+  <section style="background:var(--mint); padding:3rem 5vw; text-align:center;">
+    <p style="font-family:'Montserrat',sans-serif; font-size:1rem; color:var(--navy); font-weight:500; line-height:1.7;">
+      ¿Quieres conocer el detalle completo de cada servicio — alcance, lo que incluye y lo que no incluye?<br>
+      <a href="mailto:isabelpinzon.consultora@gmail.com" style="color:var(--navy); font-weight:700; text-decoration:underline;">Escríbeme y te lo comparto.</a>
+    </p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section reveal" id="contacto">
+    <p class="section-label">Primer paso</p>
+    <h2 class="section-title">Una primera asesoría<br>sin costo.</h2>
+    <div class="divider" style="margin: 1.5rem auto 2rem;"></div>
+    <p class="section-lead">
+      Conversamos sobre la operación de tu negocio, lo que quieres mejorar y si mi acompañamiento es el adecuado para lograrlo. La primera asesoría sin costo genera valor independientemente de lo que decidas después.
+    </p>
+    <div class="cta-email-block">
+      <span class="cta-email-label">Escríbeme a</span>
+      <a href="mailto:isabelpinzon.consultora@gmail.com" class="cta-email-address">isabelpinzon.consultora@gmail.com</a>
+    </div>
+    <div class="cta-email-block" style="margin-top:0.75rem;">
+      <span class="cta-email-label">WhatsApp</span>
+      <a href="https://wa.me/529994361196" class="cta-email-address">999 436 1196</a>
+    </div>
+    <p class="cta-note">Respondo en máximo 48 horas hábiles · Mérida, Yucatán</p>
+    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:0.75rem;">
+      <div class="cta-email-block" style="margin-bottom:0;">
+        <span class="cta-email-label">Instagram</span>
+        <a href="https://instagram.com/isabel.sostenibilidad" class="cta-email-address">@isabel.sostenibilidad</a>
+      </div>
+      <div class="cta-email-block" style="margin-bottom:0;">
+        <span class="cta-email-label">LinkedIn</span>
+        <a href="https://linkedin.com/in/isabel-pinzon-aguilera" class="cta-email-address">Isabel Pinzón Aguilera</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Potencia Consultoría Estratégica<span>™</span></div>
+    <div class="footer-meta">Mérida, Yucatán, México</div>
+    <div class="footer-trademark">© 2026 Isabel Pinzón Aguilera — Todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
